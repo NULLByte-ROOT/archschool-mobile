@@ -26,6 +26,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   fetchAssignments,
   fetchChatOverview,
+  fetchOverdueAssignments,
   fetchOverview,
   fetchTeam,
   qk,
@@ -1105,6 +1106,10 @@ export default function DashboardScreen() {
     queryKey: qk.assignments,
     queryFn: () => fetchAssignments(),
   });
+  const overdueQuery = useQuery({
+    queryKey: qk.overdue,
+    queryFn: fetchOverdueAssignments,
+  });
   const chats = useQuery({
     queryKey: qk.chatOverview,
     queryFn: fetchChatOverview,
@@ -1116,6 +1121,7 @@ export default function DashboardScreen() {
     useCallback(() => {
       void queryClient.invalidateQueries({ queryKey: qk.overview });
       void queryClient.invalidateQueries({ queryKey: qk.assignments });
+      void queryClient.invalidateQueries({ queryKey: qk.overdue });
     }, [queryClient])
   );
 
@@ -1149,10 +1155,21 @@ export default function DashboardScreen() {
 
   // All overdue uncompleted assignments that haven't been resolved yet
   const unpromptedOverdue = useMemo(() => {
-    if (!resolvedLoaded || !assignments.data) return [];
+    if (!resolvedLoaded) return [];
     const userCreatedTime = user?.created_at ? new Date(user.created_at).getTime() : 0;
 
-    return assignments.data
+    // Merge assignments.data and overdueQuery.data (deduplicated by id)
+    const mergedMap = new Map<number, Assignment>();
+    const overdueIdSet = new Set<number>();
+    for (const item of overdueQuery.data ?? []) {
+      mergedMap.set(item.id, item);
+      overdueIdSet.add(item.id);
+    }
+    for (const item of assignments.data ?? []) {
+      if (!mergedMap.has(item.id)) mergedMap.set(item.id, item);
+    }
+
+    return Array.from(mergedMap.values())
       .filter((item) => {
         if (item.is_completed_by_me) return false;
         if (resolvedOverdueIds.has(item.id)) return false;
@@ -1163,14 +1180,14 @@ export default function DashboardScreen() {
           const itemDue = due ? due.getTime() : 0;
           if (itemCreated < userCreatedTime && itemDue < userCreatedTime) return false;
         }
-        return Boolean(due && due.getTime() < now);
+        return overdueIdSet.has(item.id) || Boolean(due && due.getTime() < now);
       })
       .sort((a, b) => {
         const da = parseDue(a.due_date)?.getTime() ?? 0;
         const db = parseDue(b.due_date)?.getTime() ?? 0;
         return db - da; // Show most recent overdue first
       });
-  }, [assignments.data, resolvedLoaded, resolvedOverdueIds, now, user?.created_at]);
+  }, [assignments.data, overdueQuery.data, resolvedLoaded, resolvedOverdueIds, now, user?.created_at]);
 
   // If 4 or more overdue items, auto-reject ALL of them as uncompleted into "overdue"
   useEffect(() => {

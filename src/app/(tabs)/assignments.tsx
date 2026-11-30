@@ -1499,75 +1499,77 @@ export default function AssignmentsScreen() {
               </AppText>
             </Pressable>
           </Panel>
-        ) : displayed.length === 0 ? (
-          <Panel corners contentStyle={styles.emptyBox}>
-            <Ionicons name="clipboard-outline" size={30} color={colors.faint} />
-            <AppText align="center" color={colors.faint} style={{ fontSize: 14, lineHeight: 22 }}>
-              {all.length === 0 ? "هنوز تکلیفی ثبت نشده" : "تکلیفی با این فیلترها پیدا نشد"}
-            </AppText>
-            {all.length === 0 && staff ? (
-              <Pressable
-                onPress={create}
-                style={[styles.ghostButton, { marginTop: 4 }]}
-                accessibilityRole="button"
-              >
-                <Ionicons name="add" size={14} color={colors.textSoft} />
-                <AppText color={colors.textSoft} style={{ fontFamily: fonts.bold, fontSize: 12 }}>
-                  افزودن اولین تکلیف
-                </AppText>
-              </Pressable>
-            ) : null}
-          </Panel>
         ) : (
           <View style={{ gap: 28 }}>
-            {groups.map((group) => (
-              <View key={group.key}>
-                <View style={styles.groupHead}>
-                  <View style={[styles.groupDot, { backgroundColor: TONE_DOT[group.tone] }]} />
-                  <AppText style={{ fontFamily: fonts.black, fontSize: 14, lineHeight: 20 }}>
-                    {group.title}
-                  </AppText>
-                  <View style={styles.groupCount}>
-                    <AppText ltr color={colors.faint} style={{ fontSize: 10, lineHeight: 14 }}>
-                      {fmtNum(group.items.length)}
+            {displayed.length === 0 ? (
+              <Panel corners contentStyle={styles.emptyBox}>
+                <Ionicons name="clipboard-outline" size={30} color={colors.faint} />
+                <AppText align="center" color={colors.faint} style={{ fontSize: 14, lineHeight: 22 }}>
+                  {all.length === 0 ? "هنوز تکلیفی ثبت نشده" : "تکلیفی با این فیلترها پیدا نشد"}
+                </AppText>
+                {all.length === 0 && staff ? (
+                  <Pressable
+                    onPress={create}
+                    style={[styles.ghostButton, { marginTop: 4 }]}
+                    accessibilityRole="button"
+                  >
+                    <Ionicons name="add" size={14} color={colors.textSoft} />
+                    <AppText color={colors.textSoft} style={{ fontFamily: fonts.bold, fontSize: 12 }}>
+                      افزودن اولین تکلیف
                     </AppText>
+                  </Pressable>
+                ) : null}
+              </Panel>
+            ) : (
+              groups.map((group) => (
+                <View key={group.key}>
+                  <View style={styles.groupHead}>
+                    <View style={[styles.groupDot, { backgroundColor: TONE_DOT[group.tone] }]} />
+                    <AppText style={{ fontFamily: fonts.black, fontSize: 14, lineHeight: 20 }}>
+                      {group.title}
+                    </AppText>
+                    <View style={styles.groupCount}>
+                      <AppText ltr color={colors.faint} style={{ fontSize: 10, lineHeight: 14 }}>
+                        {fmtNum(group.items.length)}
+                      </AppText>
+                    </View>
+                    <View style={styles.groupRule} />
                   </View>
-                  <View style={styles.groupRule} />
-                </View>
 
-                <View style={{ gap: 12 }}>
-                  {group.items.map((item, index) => (
-                    <Animated.View key={item.id} entering={FadeInDown.duration(180).delay(Math.min(index * 20, 120))}>
-                      <AssignmentCard
-                        assignment={item}
-                        view={view}
-                        now={now}
-                        bells={bells}
-                        canManage={staff}
-                        busy={toggle.isPending && toggle.variables === item.id}
-                        onOpenImage={handleOpenImage}
-                        onOpen={() =>
-                          router.push({
-                            pathname: "/assignment/[id]",
-                            params: { id: String(item.id) },
-                          })
-                        }
-                        onToggle={() => toggle.mutate(item.id)}
-                        onEdit={() =>
-                          router.push({
-                            pathname: "/new-assignment",
-                            params: { id: String(item.id) },
-                          })
-                        }
-                        onDelete={() => confirmDelete(item)}
-                      />
-                    </Animated.View>
-                  ))}
+                  <View style={{ gap: 12 }}>
+                    {group.items.map((item, index) => (
+                      <Animated.View key={item.id} entering={FadeInDown.duration(180).delay(Math.min(index * 20, 120))}>
+                        <AssignmentCard
+                          assignment={item}
+                          view={view}
+                          now={now}
+                          bells={bells}
+                          canManage={staff}
+                          busy={toggle.isPending && toggle.variables === item.id}
+                          onOpenImage={handleOpenImage}
+                          onOpen={() =>
+                            router.push({
+                              pathname: "/assignment/[id]",
+                              params: { id: String(item.id) },
+                            })
+                          }
+                          onToggle={() => toggle.mutate(item.id)}
+                          onEdit={() =>
+                            router.push({
+                              pathname: "/new-assignment",
+                              params: { id: String(item.id) },
+                            })
+                          }
+                          onDelete={() => confirmDelete(item)}
+                        />
+                      </Animated.View>
+                    ))}
+                  </View>
                 </View>
-              </View>
-            ))}
+              ))
+            )}
 
-            {/* تکالیف مهلت گذشته: کارت مستقل به‌جای فهرست درون‌صفحه‌ای */}
+            {/* تکالیف مهلت گذشته: کارت مستقل به‌جای فهرست درون‌صفحه‌ای — همیشه قابل دسترس حتی وقتی تکلیف جاری صفر است */}
             <Pressable
               onPress={() => {
                 void Haptics.selectionAsync().catch(() => undefined);
