@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppText } from "@/components/ui";
-import { colors, spacing } from "@/theme/tokens";
+import { colors, glass, spacing } from "@/theme/tokens";
 
 export function Header({
   title,
@@ -71,9 +71,10 @@ const styles = StyleSheet.create({
     borderRadius: 19,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(255,255,255,0.04)",
+    backgroundColor: "rgba(255,255,255,0.08)",
     borderWidth: 1,
-    borderColor: colors.line,
+    borderColor: glass.rim,
+    borderTopColor: glass.rimTop,
   },
   actions: { flexDirection: "row-reverse", alignItems: "center", gap: spacing.xs },
 });

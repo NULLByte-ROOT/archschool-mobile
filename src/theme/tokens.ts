@@ -20,10 +20,10 @@ export const colors = {
   panel: "#0b0b0f", // bg-200
   panelSolid: "#131318", // bg-300
   panelDeep: "#1b1b21", // bg-400
-  /** The phone `.panel` background (web media query). */
-  panelPhone: "rgba(9,9,14,0.92)",
-  /** The desktop `.panel` background — used only for floating glass. */
-  panelGlass: "rgba(12,12,16,0.82)",
+  /** The phone `.panel` background — Apple Liquid Glass translucent dark surface. */
+  panelPhone: "rgba(18,21,32,0.56)",
+  /** The desktop `.panel` background — floating Liquid Glass. */
+  panelGlass: "rgba(22,26,40,0.64)",
 
   /* ---------- translucency ladder used by the web ---------- */
   white03: "rgba(255,255,255,0.03)",
@@ -39,11 +39,11 @@ export const colors = {
   panelSoft: "rgba(255,255,255,0.03)",
 
   /* ---------- borders ---------- */
-  /** `.panel` border on the web: rgba(255,255,255,0.08). */
-  line: "rgba(255,255,255,0.08)",
-  /** chip / input borders on the web: rgba(255,255,255,0.10). */
-  lineChip: "rgba(255,255,255,0.10)",
-  lineStrong: "rgba(255,255,255,0.18)",
+  /** `.panel` border: translucent glass rim. */
+  line: "rgba(255,255,255,0.12)",
+  /** chip / input borders. */
+  lineChip: "rgba(255,255,255,0.14)",
+  lineStrong: "rgba(255,255,255,0.24)",
 
   /* ---------- text (web: fg-100 … fg-700) ---------- */
   text: "#fafafa", // fg-100
@@ -122,7 +122,9 @@ export const colors = {
 export const gradients = {
   hero: ["#18181b", "#050506"] as const,
   heroGlow: ["rgba(255,255,255,0.10)", "rgba(255,255,255,0)"] as const,
-  screen: ["#000000", "#000000"] as const,
+  screen: ["#04060D", "#0A1020", "#050811"] as const,
+  glassSheen: ["rgba(255,255,255,0.11)", "rgba(255,255,255,0.02)", "rgba(255,255,255,0)"] as const,
+  pillSheen: ["rgba(255,255,255,0.22)", "rgba(255,255,255,0.05)", "rgba(255,255,255,0)"] as const,
   /** Primary button: white -> zinc-200 (dark label on top). */
   amber: ["#ffffff", "#e4e4e7"] as const,
   whiteButton: ["#ffffff", "#e4e4e7"] as const,
@@ -173,11 +175,20 @@ export const tabBarFloatOffset = 8;
 /** Total space a scrolling screen must leave at the bottom. */
 export const tabBarReserve = tabBarHeight + tabBarMargin;
 
+export const glass = {
+  surface: "rgba(18,21,32,0.56)",
+  surfaceElevated: "rgba(26,30,45,0.68)",
+  surfaceSubtle: "rgba(255,255,255,0.06)",
+  rim: "rgba(255,255,255,0.13)",
+  rimTop: "rgba(255,255,255,0.30)",
+  rimSubtle: "rgba(255,255,255,0.10)",
+} as const;
+
 export const shadows = {
-  card: "0px 18px 38px -26px rgba(0,0,0,0.95)",
-  lift: "0px 24px 48px -22px rgba(0,0,0,0.9)",
-  /** No accent glow: the web keeps flat surfaces on phones. */
-  amber: "0px 18px 38px -26px rgba(0,0,0,0.95)",
+  card: "0px 14px 34px -14px rgba(0,0,0,0.75)",
+  lift: "0px 24px 48px -18px rgba(0,0,0,0.85)",
+  /** Soft glass elevation. */
+  amber: "0px 16px 36px -14px rgba(0,0,0,0.75)",
   /** Floating glass pill: soft drop shadow, iOS-26 style. */
   glass: "0px 18px 44px -12px rgba(0,0,0,0.85)",
 } as const;

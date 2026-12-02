@@ -37,7 +37,27 @@ export function Screen({
 
   return (
     <View style={styles.root}>
-      <LinearGradient colors={gradients.screen} style={StyleSheet.absoluteFill} />
+      <LinearGradient
+        colors={gradients.screen}
+        start={{ x: 0.1, y: 0 }}
+        end={{ x: 0.9, y: 1 }}
+        style={StyleSheet.absoluteFill}
+      />
+      {/* Static ambient backdrop washes so Liquid Glass surfaces refract depth */}
+      <LinearGradient
+        pointerEvents="none"
+        colors={["rgba(56,189,248,0.08)", "rgba(99,102,241,0.03)", "rgba(0,0,0,0)"]}
+        start={{ x: 0.85, y: 0 }}
+        end={{ x: 0.15, y: 0.55 }}
+        style={styles.topGlow}
+      />
+      <LinearGradient
+        pointerEvents="none"
+        colors={["rgba(0,0,0,0)", "rgba(139,92,246,0.04)", "rgba(56,189,248,0.05)"]}
+        start={{ x: 0.7, y: 0.45 }}
+        end={{ x: 0.1, y: 1 }}
+        style={styles.bottomGlow}
+      />
       {grid ? <BlueprintGrid /> : null}
       <SafeAreaView edges={safeEdges} style={styles.safe}>
         {children}
@@ -70,6 +90,20 @@ export function Screen({
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.ink },
   safe: { flex: 1 },
+  topGlow: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 380,
+  },
+  bottomGlow: {
+    position: "absolute",
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 360,
+  },
   veil: {
     position: "absolute",
     top: 0,

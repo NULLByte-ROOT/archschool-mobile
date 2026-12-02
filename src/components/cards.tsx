@@ -1,5 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
+import { LinearGradient } from "expo-linear-gradient";
 import type { ReactNode } from "react";
 import { useEffect } from "react";
 import {
@@ -20,7 +21,7 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { AppText, IconName } from "@/components/ui";
-import { colors, radius, shadows, spacing } from "@/theme/tokens";
+import { colors, glass, gradients, radius, shadows, spacing } from "@/theme/tokens";
 
 export function PressableScale({
   children,
@@ -89,11 +90,21 @@ export function GlassCard({
     <View
       style={[
         styles.glass,
-        { borderColor: glow ? colors.amberLine : "rgba(255,255,255,0.08)" },
+        {
+          borderColor: glow ? colors.amberLine : glass.rim,
+          borderTopColor: glow ? "rgba(255,255,255,0.40)" : glass.rimTop,
+        },
         glow ? { boxShadow: shadows.amber } : null,
         style,
       ]}
     >
+      <LinearGradient
+        pointerEvents="none"
+        colors={gradients.glassSheen}
+        start={{ x: 0.5, y: 0 }}
+        end={{ x: 0.5, y: 1 }}
+        style={styles.sheenOverlay}
+      />
       <View style={[styles.glassContent, contentStyle]}>{children}</View>
     </View>
   );
@@ -295,17 +306,28 @@ const styles = StyleSheet.create({
   // 1px white/8 border, 16px radius and no backdrop blur (the web disables
   // glassmorphism on mobile for performance as well).
   glass: {
-    borderRadius: 16,
+    borderRadius: 22,
     borderWidth: 1,
+    borderColor: glass.rim,
+    borderTopColor: glass.rimTop,
     overflow: "hidden",
-    backgroundColor: "rgba(9,9,14,0.92)",
+    backgroundColor: glass.surface,
+    boxShadow: shadows.card,
+  },
+  sheenOverlay: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 44,
   },
   glassContent: { padding: spacing.md },
   solid: {
-    borderRadius: 16,
+    borderRadius: 22,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.08)",
-    backgroundColor: "rgba(9,9,14,0.92)",
+    borderColor: glass.rim,
+    borderTopColor: glass.rimTop,
+    backgroundColor: glass.surfaceElevated,
     overflow: "hidden",
     boxShadow: shadows.card,
   },
@@ -314,8 +336,8 @@ const styles = StyleSheet.create({
     top: 0,
     left: 0,
     right: 0,
-    height: 1,
-    backgroundColor: "rgba(255,255,255,0.06)",
+    height: 1.5,
+    backgroundColor: "rgba(255,255,255,0.16)",
   },
   sectionRow: {
     flexDirection: "row-reverse",

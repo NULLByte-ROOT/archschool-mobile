@@ -15,11 +15,12 @@
  */
 
 import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
 import type { ReactNode } from "react";
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 
 import { AppText, type IconName } from "@/components/ui";
-import { colors, fonts, radius } from "@/theme/tokens";
+import { colors, fonts, glass, gradients, radius, shadows } from "@/theme/tokens";
 
 export const mono = {
   fontFamily: fonts.medium,
@@ -60,6 +61,13 @@ export function Panel({
 }) {
   const body = (
     <View style={[st.panel, style]}>
+      <LinearGradient
+        pointerEvents="none"
+        colors={gradients.glassSheen}
+        start={{ x: 0.5, y: 0 }}
+        end={{ x: 0.5, y: 1 }}
+        style={st.panelSheen}
+      />
       {corners ? <Corners tone={cornerTone} /> : null}
       <View style={contentStyle}>{children}</View>
     </View>
@@ -278,11 +286,20 @@ export function MiniStat({
 
 const st = StyleSheet.create({
   panel: {
-    borderRadius: radius.md,
+    borderRadius: 22,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.08)",
-    backgroundColor: colors.panelPhone,
+    borderColor: glass.rim,
+    borderTopColor: glass.rimTop,
+    backgroundColor: glass.surface,
     overflow: "hidden",
+    boxShadow: shadows.card,
+  },
+  panelSheen: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 44,
   },
   corner: { position: "absolute", width: 8, height: 8, borderWidth: 1 },
   tl: { top: 12, right: 12, borderLeftWidth: 0, borderBottomWidth: 0 },
@@ -298,8 +315,9 @@ const st = StyleSheet.create({
     paddingVertical: 4.5,
     borderRadius: radius.pill,
     borderWidth: 1,
-    borderColor: colors.white12,
-    backgroundColor: colors.white04,
+    borderColor: glass.rim,
+    borderTopColor: glass.rimTop,
+    backgroundColor: "rgba(255,255,255,0.07)",
   },
   panelHeader: {
     flexDirection: "row-reverse",
@@ -322,8 +340,9 @@ const st = StyleSheet.create({
     paddingHorizontal: 8,
     borderRadius: radius.md,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.07)",
-    backgroundColor: "rgba(255,255,255,0.02)",
+    borderColor: glass.rimSubtle,
+    borderTopColor: "rgba(255,255,255,0.20)",
+    backgroundColor: "rgba(255,255,255,0.04)",
   },
   miniStatIcon: {
     width: 20,
@@ -334,6 +353,6 @@ const st = StyleSheet.create({
     marginBottom: 4,
     borderWidth: 1,
     borderColor: colors.white10,
-    backgroundColor: colors.white04,
+    backgroundColor: colors.white06,
   },
 });

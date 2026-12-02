@@ -1,9 +1,11 @@
 import { Ionicons } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
+import { LinearGradient } from "expo-linear-gradient";
 import type { ReactNode } from "react";
 import {
   KeyboardAvoidingView,
   Modal,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -13,7 +15,7 @@ import Animated, { FadeIn, SlideInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppText } from "@/components/ui";
-import { colors, radius, spacing } from "@/theme/tokens";
+import { colors, glass, gradients, radius, spacing } from "@/theme/tokens";
 
 export function Sheet({
   visible,
@@ -56,6 +58,20 @@ export function Sheet({
             entering={SlideInDown.duration(180)}
             style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, 16) }]}
           >
+            <BlurView
+              intensity={Platform.OS === "ios" ? 70 : 50}
+              tint="systemChromeMaterialDark"
+              blurMethod="dimezisBlurViewSdk31Plus"
+              experimentalBlurMethod="dimezisBlurViewSdk31Plus"
+              style={StyleSheet.absoluteFill}
+            />
+            <LinearGradient
+              pointerEvents="none"
+              colors={gradients.glassSheen}
+              start={{ x: 0.5, y: 0 }}
+              end={{ x: 0.5, y: 1 }}
+              style={styles.sheetSheen}
+            />
             <View style={styles.grabber} />
             <View style={styles.head}>
               <View style={{ flex: 1, gap: 2 }}>
@@ -96,13 +112,23 @@ const styles = StyleSheet.create({
   root: { flex: 1, justifyContent: "flex-end" },
   keyboard: { flex: 1, justifyContent: "flex-end" },
   sheet: {
-    backgroundColor: "#0c0c10",
-    borderTopLeftRadius: radius.xl,
-    borderTopRightRadius: radius.xl,
+    backgroundColor: Platform.OS === "ios" ? "rgba(18,21,32,0.58)" : "rgba(18,21,32,0.74)",
+    borderTopLeftRadius: 30,
+    borderTopRightRadius: 30,
     borderWidth: 1,
-    borderColor: colors.lineStrong,
+    borderBottomWidth: 0,
+    borderColor: glass.rim,
+    borderTopColor: glass.rimTop,
     paddingTop: spacing.xs,
+    overflow: "hidden",
     boxShadow: "0px -24px 60px -20px rgba(0,0,0,0.9)",
+  },
+  sheetSheen: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 44,
   },
   grabber: {
     width: 42,
