@@ -4,7 +4,7 @@ import { ActivityIndicator, StyleSheet, View } from "react-native";
 
 import { PressableScale } from "@/components/cards";
 import { AppText, type IconName } from "@/components/ui";
-import { colors, fonts, glass, gradients, radius, shadows, spacing } from "@/theme/tokens";
+import { colors, fonts, gradients, radius, spacing } from "@/theme/tokens";
 
 type ButtonVariant = "primary" | "ghost" | "danger" | "subtle";
 
@@ -34,27 +34,17 @@ export function Button({
     variant === "primary" ? "#09090b" : variant === "danger" ? colors.red : colors.text;
   const borderColor =
     variant === "ghost"
-      ? glass.rim
+      ? colors.lineStrong
       : variant === "danger"
-        ? "rgba(248,113,113,0.34)"
-        : variant === "subtle"
-          ? glass.rimSubtle
-          : "transparent";
-  const borderTopColor =
-    variant === "ghost"
-      ? glass.rimTop
-      : variant === "danger"
-        ? "rgba(248,113,113,0.52)"
-        : variant === "subtle"
-          ? "rgba(255,255,255,0.22)"
-          : "transparent";
+        ? "rgba(242,104,107,0.32)"
+        : "transparent";
   const backgroundColor =
     variant === "ghost"
-      ? "rgba(255,255,255,0.08)"
+      ? "rgba(255,255,255,0.02)"
       : variant === "danger"
-        ? "rgba(248,113,113,0.14)"
+        ? colors.redSoft
         : variant === "subtle"
-          ? "rgba(255,255,255,0.06)"
+          ? colors.panelSolid
           : "transparent";
 
   return (
@@ -69,11 +59,9 @@ export function Button({
           {
             height,
             borderColor,
-            borderTopColor,
             backgroundColor,
             borderWidth: variant === "primary" ? 0 : 1,
           },
-          variant === "primary" ? { boxShadow: shadows.card } : null,
         ]}
       >
         {variant === "primary" ? (
@@ -83,15 +71,7 @@ export function Button({
             end={{ x: 1, y: 1 }}
             style={StyleSheet.absoluteFill}
           />
-        ) : (
-          <LinearGradient
-            pointerEvents="none"
-            colors={gradients.pillSheen}
-            start={{ x: 0.5, y: 0 }}
-            end={{ x: 0.5, y: 1 }}
-            style={styles.sheen}
-          />
-        )}
+        ) : null}
         {loading ? (
           <ActivityIndicator size="small" color={textColor} />
         ) : (
@@ -113,18 +93,11 @@ export function Button({
 
 const styles = StyleSheet.create({
   base: {
-    borderRadius: radius.pill,
+    borderRadius: radius.md,
     alignItems: "center",
     justifyContent: "center",
     overflow: "hidden",
-    paddingHorizontal: spacing.lg,
-  },
-  sheen: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    height: 20,
+    paddingHorizontal: spacing.md,
   },
   content: {
     flexDirection: "row-reverse",

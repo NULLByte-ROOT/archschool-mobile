@@ -10,7 +10,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppText } from "@/components/ui";
-import { colors, fonts, glass, radius, screenGutter, spacing } from "@/theme/tokens";
+import { colors, fonts, radius, screenGutter, spacing } from "@/theme/tokens";
 
 export interface SelectOption {
   value: string;
@@ -126,16 +126,14 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0,0,0,0.62)",
   },
   sheet: {
-    borderTopLeftRadius: 30,
-    borderTopRightRadius: 30,
+    borderTopLeftRadius: radius.xl,
+    borderTopRightRadius: radius.xl,
     borderWidth: 1,
     borderBottomWidth: 0,
-    borderColor: glass.rim,
-    borderTopColor: glass.rimTop,
-    backgroundColor: "rgba(18,21,32,0.88)",
+    borderColor: colors.white10,
+    backgroundColor: colors.inkRaised,
     paddingHorizontal: screenGutter,
     paddingTop: 8,
-    overflow: "hidden",
   },
   handle: {
     alignSelf: "center",

@@ -52,8 +52,7 @@ export function Field({
   autoFocus?: boolean;
 }) {
   const [focused, setFocused] = useState(false);
-  const borderColor = error ? colors.red : focused ? "rgba(255,255,255,0.30)" : "rgba(255,255,255,0.13)";
-  const borderTopColor = error ? colors.red : focused ? "rgba(255,255,255,0.45)" : "rgba(255,255,255,0.24)";
+  const borderColor = error ? colors.red : focused ? colors.amberLine : colors.line;
 
   return (
     <View style={styles.wrap}>
@@ -67,10 +66,8 @@ export function Field({
           styles.field,
           {
             borderColor,
-            borderTopColor,
-            backgroundColor: focused ? "rgba(255,255,255,0.10)" : "rgba(255,255,255,0.055)",
+            backgroundColor: focused ? "rgba(255,255,255,0.07)" : "rgba(255,255,255,0.035)",
             minHeight: multiline ? 96 : 50,
-            borderRadius: multiline ? 20 : 18,
           },
         ]}
       >
